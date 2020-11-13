@@ -108,12 +108,18 @@ buildTypes {
 
 值得注意的是 **resValue** 的使用方式，通过此方式。会在**gradleresValues**文件夹下生成一个String.xml文件。
 可以通过 **context.getResources().getString()** 或 **context.getResources().getInteger()**等方式获取。
-如下图所示可通过**build Variants**配置当前构建类型：\n
+如下图所示可通过**build Variants**配置当前构建类型：
 
 ![](https://github.com/tangbei/android-component/blob/master/readme_img/env3.png)
 
 通过上图切换构建类型后，即可**run app**生成对应的环境包。当然在切换环境时如果有自定义的构建类型，则需要配置相应的签名文件。
+
 如果项目中使用到LeakCanary检测工具。会在release或自定义构件类型下，报错：
+
 ![](https://github.com/tangbei/android-component/blob/master/readme_img/env4.png)
+
 解决方案在自定义构建类型下添加：**debuggable true**属性。
+
+### productFlavors
+**productFlavors**模式其实我们在分渠道打包时也会用到，预发布环境即可利用该方式：
 
