@@ -123,3 +123,36 @@ buildTypes {
 ### productFlavors
 **productFlavors**模式其实我们在分渠道打包时也会用到，预发布环境即可利用该方式：
 
+```
+
+productFlavors {
+        //开发环境
+        develop {
+            buildConfigField "Integer", "ENV_TYPE", "1"
+            applicationIdSuffix ".develop"
+            manifestPlaceholders = [
+                    app_name : rootProject.ext.android['app_name'] + "开发",
+            ]
+        }
+        //测试环境
+        uat {
+            buildConfigField "Integer", "ENV_TYPE", "2"
+            applicationIdSuffix ".uat"
+            manifestPlaceholders = [
+                    app_name : rootProject.ext.android['app_name'] + "测试",
+            ]
+        }
+        //生产环境
+        online {
+            buildConfigField "Integer", "ENV_TYPE", "3"
+            applicationId rootProject.ext.android['applicationId']
+            manifestPlaceholders = [
+                    app_name : rootProject.ext.android['app_name'],
+            ]
+        }
+    }
+
+```
+通过上面的方式即可实现，预发布环境的分渠道打包。同时在即时编译条件下，通过对**Build Variants**的设置也能对构建类型和渠道包的设置。打出即时编译的目标环境包。
+
+
